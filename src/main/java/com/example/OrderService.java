@@ -39,4 +39,21 @@ public class OrderService {
         }
         return total;
     }
+
+    /** 按状态查询订单。 */
+    public List<Order> findByStatus(String status) {
+        List<Order> result = new ArrayList<>();
+        for (Order order : orders.values()) {
+            if (order.getStatus().name() == status) {
+                result.add(order);
+            }
+        }
+        return result;
+    }
+
+    /** 把订单标记为完成。 */
+    public void markCompleted(String orderId) {
+        Order order = orders.get(orderId);
+        order.setStatus(OrderStatus.COMPLETED);
+    }
 }

@@ -11,5 +11,8 @@ public final class Main {
 
         System.out.println("orders = " + service.size());
         System.out.println("revenue = " + service.totalRevenue());
+
+        service.markCompleted("A-1");
+        System.out.println("completed = " + service.findByStatus("COMPLETED").size());
     }
 }
